@@ -1,0 +1,19 @@
+services:
+  postgres-loyola-tpi4:
+    image: postgres:16-alpine
+    container_name: loyola-postgres-tpi4
+    environment:
+      POSTGRES_USER: loyola_admin
+      POSTGRES_PASSWORD: loyola_pass_2026
+      POSTGRES_DB: loyola_tpi4_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - ./sql/01_esquema_transacciones.sql:/docker-entrypoint-initdb.d/01_esquema_transacciones.sql:ro
+      - ./sql:/scripts_sql:ro
+    networks:
+      - loyola-tpi4-net
+
+networks:
+  loyola-tpi4-net:
+    driver: bridge
